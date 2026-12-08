@@ -26,13 +26,15 @@ char * decTo(long valeur, int base){
     return str;
 }
 
-int print(char* str){
+int print(char* str, int freeAlloc){
     int compteur = 0;
     for (int i = 0; i<strlen(str);i++){
         write(1, &(char){str[i]}, 1);
         compteur++;
     };
-    free(str);
+    if (freeAlloc){
+        free(str);
+    }
     return compteur;    
 }
 
@@ -55,22 +57,22 @@ int my_printf(char* restrict str, ...){
                         compteur++;
                         argumentInt *= -1;
                     }
-                    compteur += print(decTo(argumentInt,10));
+                    compteur += print(decTo(argumentInt,10), 1);
                 } else if (str[i] == 'u'){
-                    compteur += print(decTo((unsigned int)va_arg(arguments, int),10));
+                    compteur += print(decTo((unsigned int)va_arg(arguments, int),10), 1);
                 } else if (str[i] == 'o'){
-                    compteur += print(decTo((unsigned int)va_arg(arguments, int),8));
+                    compteur += print(decTo((unsigned int)va_arg(arguments, int),8), 1);
                 } else if (str[i] == 'x'){
-                    compteur += print(decTo((unsigned int)va_arg(arguments, int),16));
+                    compteur += print(decTo((unsigned int)va_arg(arguments, int),16), 1);
                 } else if (str[i] == 'c'){
                     write(1, &(char){va_arg(arguments, int)}, 1);
                     compteur++;
                 } else if (str[i] == 's'){
-                    compteur += print(va_arg(arguments, char*));
+                    compteur += print(va_arg(arguments, char*), 0);
                 } else if (str[i] == 'p'){
                     write(1, &(char){'0'}, 1);
                     write(1, &(char){'x'}, 1);
-                    compteur += print(decTo((uintptr_t)va_arg(arguments, char*),16)) + 2;
+                    compteur += print(decTo((uintptr_t)va_arg(arguments, char*),16), 1) + 2;
                 } else {
                     char * erreur = "\nErreur argument\n";
                     for (int j = 0; j<strlen(erreur);j++){
@@ -92,6 +94,5 @@ int my_printf(char* restrict str, ...){
 }
 
 int main(){
-    char* p;
-    printf("%d",my_printf("%xefezf",-134));
+    my_printf("%s", "hello");
 }
