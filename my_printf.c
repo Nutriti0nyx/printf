@@ -13,9 +13,7 @@ void my_bzero(char * str, int l){
 
 char* my_malloc(int size){
     char* buff = malloc(size);
-
-    if (buff == NULL)
-    {
+    if (buff == NULL) {
         write(2, "malloc error", strlen("malloc error"));
         return NULL;
     }
@@ -44,7 +42,7 @@ char * decTo(long valeur, int base){
     strTemp[index] = 0;
     int strTempLen = strlen(strTemp);
     char * str = malloc(strTempLen+1);
-    for (int i, j = strTempLen-1; i<strTempLen; i++, j--){
+    for (int i = 0, j = strTempLen-1; i<strTempLen; i++, j--){
         str[i] = strTemp[j];
     }
     str[strlen(strTemp)] = 0;
@@ -120,5 +118,5 @@ int my_printf(char* restrict str, ...){
 }
 
 int main(){
-    my_printf("%d", -42);
+    my_printf("%d", 42);
 }
