@@ -120,5 +120,5 @@ int my_printf(char* restrict str, ...){
 }
 
 int main(){
-    my_printf("%d", -0);
+    my_printf("%d", -42);
 }
