@@ -24,8 +24,6 @@ char* my_malloc(int size){
     return buff;
 }
 
-#include <stdio.h>
-
 char * decTo(long valeur, int base){
     if (!valeur){
         char * str = my_malloc(2);
