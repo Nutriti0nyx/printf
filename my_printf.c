@@ -5,24 +5,52 @@
 #include <stdlib.h>
 #include <stdio.h>
 
+void my_bzero(char * str, int l){
+    for (int i = 0; i<l; i++){
+        str[i] = 0;
+    }
+}
+
+char* my_malloc(int size){
+    char* buff = malloc(size);
+
+    if (buff == NULL)
+    {
+        write(2, "malloc error", strlen("malloc error"));
+        return NULL;
+    }
+
+    my_bzero(buff, size);
+    return buff;
+}
+
+#include <stdio.h>
+
 char * decTo(long valeur, int base){
-    char * str = malloc(11);
+    if (!valeur){
+        char * str = my_malloc(2);
+        str[0] = '0';
+        str[1] = 0;
+        return str;
+    }
+    char * strTemp = my_malloc(11);
     int index = 0;
     while (valeur!=0){
-        str[index] = valeur%base + '0';
-        if (str[index] > '9'){
-            str[index] += 39;
+        strTemp[index] = valeur%base + '0';
+        if (strTemp[index] > '9'){
+            strTemp[index] += 39;
         }
         valeur/=base;
         index++;
     }
-    int t;
-    for (int i = 0, j = strlen(str)-1; j>i;i++,j--){
-        t = str[i];
-        str[i] = str[j];
-        str[j] = t;
+    strTemp[index] = 0;
+    int strTempLen = strlen(strTemp);
+    char * str = malloc(strTempLen+1);
+    for (int i, j = strTempLen-1; i<strTempLen; i++, j--){
+        str[i] = strTemp[j];
     }
-    
+    str[strlen(strTemp)] = 0;
+    free(strTemp);
     return str;
 }
 
@@ -94,5 +122,5 @@ int my_printf(char* restrict str, ...){
 }
 
 int main(){
-    my_printf("%s", "hello");
+    my_printf("%d", -0);
 }
