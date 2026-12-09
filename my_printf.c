@@ -51,6 +51,10 @@ char * decTo(long valeur, int base){
 }
 
 int print(char* str, int freeAlloc){
+    if (str == NULL){
+        write(1, "(null)", 6);
+        return 1;
+    }
     int compteur = 0;
     for (int i = 0; i<strlen(str);i++){
         write(1, &(char){str[i]}, 1);
@@ -118,5 +122,6 @@ int my_printf(char* restrict str, ...){
 }
 
 int main(){
-    my_printf("%d", 42);
+    //printf("%c", NULL);
+    my_printf("%s",NULL);
 }
